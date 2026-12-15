@@ -17,6 +17,12 @@ splits the cells).
 | 06 | [Delta Lake](06_delta_lake.py) | transaction log, UPDATE/DELETE, MERGE, time travel, schema enforcement | Databricks (or `delta-spark`) |
 | 07 | [Streaming & Auto Loader](07_streaming_autoloader.py) | readStream, checkpoints, availableNow, schema evolution, cloudFiles, Delta output | Databricks |
 | 08 | [Final project](08_project_medallion.py) | bronze → silver → gold, data quality checks, DLT version | ✅ |
+| 09 | [Declarative pipelines](09_declarative_pipelines.py) (+ [pipeline code](09_pipeline_source.py)) | Lakeflow Declarative Pipelines: streaming tables, materialized views, expectations, event log, incremental runs | Databricks |
+| 10 | [Jobs](10_jobs_workflows.py) (+ [task notebooks](jobs_tasks/)) | multi-task jobs, parameters, task values, if/else, retries, schedules, alerts, repair runs, Asset Bundles | Databricks |
+| 11 | [COPY INTO & SCD Type 2](11_copy_into_scd2.py) | idempotent file loading, SCD2 MERGE, null-safe `<=>`, point-in-time joins, AUTO CDC | Databricks |
+| 12 | [Unity Catalog governance](12_unity_catalog_governance.py) | grants, column masks, row filters, tags, lineage, audit logs | Databricks |
+| 13 | [Performance tuning](13_performance_tuning.py) | explain plans, pruning & data skipping, OPTIMIZE, liquid clustering, broadcast, skew & salting, AQE | Databricks |
+| 14 | [Data modelling](14_data_modelling.py) | star schema, grain, facts & dimensions, surrogate keys (IDENTITY), unknown members, PK/FK vs CHECK constraints, wide views | Databricks |
 
 ## Running a lesson
 
@@ -31,10 +37,14 @@ Needs Java 17 (`JAVA_HOME` set in `~/.zshrc`). Data is in `lessons/data/`
 ## In Databricks
 
 1. Import a lesson file (Workspace → Import). It becomes a notebook.
-2. Run all. Lessons 06–08 detect your catalog and schema themselves
+2. Run all. Lessons 06–14 detect your catalog and schema themselves
    (`current_catalog()`), create a `course` volume in them, and fall back to
    DBFS if your workspace has no Unity Catalog. Their data is built in, so
    nothing needs uploading.
+3. Lessons 09–14 need Unity Catalog and lesson 08's tables, in the same
+   catalog and schema. Run 09 and 10 from a **Git folder**: they find their
+   helper notebooks (`09_pipeline_source`, `jobs_tasks/`) next to themselves.
+   Order: 09 → 10 (it schedules 09's pipeline); 11–14 in any order.
 
 ## Next: the AI agent course
 

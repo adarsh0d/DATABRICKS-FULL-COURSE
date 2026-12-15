@@ -25,7 +25,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install -q --upgrade databricks-ai-search "mlflow[databricks]>=3.14.0" openai databricks-sdk
+# MAGIC %pip install -q --upgrade databricks-vectorsearch "mlflow[databricks]>=3.14.0" openai databricks-sdk
 
 # COMMAND ----------
 
@@ -106,9 +106,11 @@ display(spark.table(DOCS_TABLE))
 # This cell is IDEMPOTENT: re-running it reuses the existing endpoint.
 # (Idempotent = safe to run twice. Every setup script should be.)
 
-from databricks.ai_search.client import AISearchClient
+# AI Search used to be called Vector Search, and its long-standing Python
+# package still uses that name. The methods below are the same in both.
+from databricks.vector_search.client import VectorSearchClient
 
-vsc = AISearchClient()
+vsc = VectorSearchClient(disable_notice=True)
 
 try:
     vsc.get_endpoint(name=ENDPOINT_NAME)

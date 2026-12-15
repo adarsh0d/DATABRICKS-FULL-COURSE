@@ -104,8 +104,8 @@ agentbricks deployments delete agent-bricks-retail-agent      # removes the app 
 In a notebook:
 
 ```python
-from databricks.ai_search.client import AISearchClient
-vsc = AISearchClient()
+from databricks.vector_search.client import VectorSearchClient   # %pip install databricks-vectorsearch
+vsc = VectorSearchClient(disable_notice=True)
 vsc.delete_index(index_name="<catalog>.<schema>.agent_store_policies_idx")
 vsc.delete_endpoint(name="agent-course-search")
 ```

@@ -1,12 +1,13 @@
+# Databricks notebook source
 """Shared helpers for the AI agent lessons.
 
-Every notebook in agent_lessons/ does `from common import *`. Keeping setup in
+Every notebook in agent_lessons/ runs `%run ./common` (its own cell, right
+after restartPython), which defines these helpers in the notebook. Keeping setup in
 ONE place is an industry habit: when Databricks renames a model or you move to
 another catalog, you change it here, not in six notebooks.
 
-This is a plain Python file (no "# Databricks notebook source" header), so
-Databricks treats it as an importable module when the course lives in a
-Git folder (see README.md).
+The "# Databricks notebook source" header makes Databricks treat this file as
+a notebook, which is what %run needs. %run must sit alone in its cell.
 """
 
 from databricks.sdk import WorkspaceClient

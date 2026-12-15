@@ -33,11 +33,14 @@ dbutils.library.restartPython()
 
 # COMMAND ----------
 
+# MAGIC %run ./common
+
+# COMMAND ----------
+
 # -----------------------------------------------------------------------------
 # CELL 1 — Setup
 # -----------------------------------------------------------------------------
 import time
-from common import *
 
 CATALOG, SCHEMA = catalog_schema(spark)
 FQ = f"{CATALOG}.{SCHEMA}"

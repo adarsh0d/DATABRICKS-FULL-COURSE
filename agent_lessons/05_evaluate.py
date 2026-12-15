@@ -28,6 +28,10 @@ dbutils.library.restartPython()
 
 # COMMAND ----------
 
+# MAGIC %run ./common
+
+# COMMAND ----------
+
 # -----------------------------------------------------------------------------
 # CELL 1 — Setup
 # -----------------------------------------------------------------------------
@@ -35,7 +39,6 @@ import uuid
 import requests
 import mlflow
 from pyspark.sql import functions as F
-from common import *
 
 CATALOG, SCHEMA = catalog_schema(spark)
 T = check_course_tables(spark, CATALOG, SCHEMA)

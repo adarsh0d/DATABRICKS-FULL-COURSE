@@ -15,7 +15,7 @@ using Databricks' own stack and the same practices a production team would use.
 | 05 | `05_evaluate.py` | notebook | Evaluation with MLflow: a dataset from gold tables, LLM judges, custom scorers |
 | 06 | `06_production.md` | UI + reading | Gateway governance, monitoring, cost, CI/CD, security, cleanup, checklist |
 
-`common.py` holds the shared setup that every notebook imports.
+`common.py` holds the shared setup. Every notebook loads it with `%run ./common`.
 
 ## Architecture
 
@@ -33,12 +33,13 @@ using Databricks' own stack and the same practices a production team would use.
 1. **Run `lessons/08_project_medallion.py` in Databricks** first. The agent reads its `l08_*`
    tables. Use the same catalog and schema for every agent notebook.
 2. **Unity Catalog** must be on. The notebooks stop with a clear message on `hive_metastore`.
-3. **Get the repo into Databricks as a Git folder** so `from common import *` works:
+3. **Get the repo into Databricks as a Git folder** so `%run ./common` finds `common.py`:
    - commit and push this repo to GitHub
    - in Databricks: **Workspace → Create → Git folder** → paste the repo URL
    - open the notebooks from inside that Git folder
 
-   (Importing files one by one breaks the `common.py` import.)
+   (If you import files one by one instead, import `common.py` into the same folder as the
+   notebooks, or `%run ./common` fails.)
 4. Your workspace needs:
    - **Foundation models** under `system.ai` (check: Catalog → system → ai)
    - **AI Search**, for Lesson 03

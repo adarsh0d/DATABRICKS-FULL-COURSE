@@ -34,10 +34,6 @@ dbutils.library.restartPython()
 
 # COMMAND ----------
 
-# MAGIC %run ./common
-
-# COMMAND ----------
-
 # -----------------------------------------------------------------------------
 # CELL 1 — Setup: client, model, tables
 # -----------------------------------------------------------------------------
@@ -46,6 +42,7 @@ dbutils.library.restartPython()
 # the OpenAI-compatible API for ALL its models — one client, any model.
 # That's the gateway's job: one door, with logging, permissions and limits.
 
+from common import *
 
 CATALOG, SCHEMA = catalog_schema(spark)
 T = check_course_tables(spark, CATALOG, SCHEMA)

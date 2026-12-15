@@ -1,3 +1,4 @@
 lessons/output/
 __pycache__/
 spark-warehouse/
+.databricks/

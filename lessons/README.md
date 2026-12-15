@@ -23,6 +23,8 @@ splits the cells).
 | 12 | [Unity Catalog governance](12_unity_catalog_governance.py) | grants, column masks, row filters, tags, lineage, audit logs | Databricks |
 | 13 | [Performance tuning](13_performance_tuning.py) | explain plans, pruning & data skipping, OPTIMIZE, liquid clustering, broadcast, skew & salting, AQE | Databricks |
 | 14 | [Data modelling](14_data_modelling.py) | star schema, grain, facts & dimensions, surrogate keys (IDENTITY), unknown members, PK/FK vs CHECK constraints, wide views | Databricks |
+| 15 | [Asset Bundles](15_asset_bundles/README.md) | jobs + pipelines as YAML, variables, dev/prod targets, validate/deploy/run/destroy, CI/CD with GitHub Actions | Databricks CLI (Mac) or workspace UI |
+| 16 | [Streaming deep dive](16_streaming_deep_dive.py) | market data: event time, windows & watermarks (OHLCV), late data, dedup, stream–stream joins, exactly-once with foreachBatch + MERGE, state store, triggers, checkpoint corruption & recovery | Databricks |
 
 ## Running a lesson
 

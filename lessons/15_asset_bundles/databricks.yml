@@ -1,0 +1,48 @@
+# =============================================================================
+# LESSON 15 — Databricks Asset Bundle: the retail pipeline + job, as code
+# =============================================================================
+# This file is the bundle's "main". Read it top to bottom with README.md.
+
+bundle:
+  name: retail_course            # used in folder names and the dev prefix
+
+# Pull in every resource definition (one file per job/pipeline is the habit).
+include:
+  - resources/*.yml
+
+# Variables: values that DIFFER between environments. Referenced as ${var.name}.
+variables:
+  catalog:
+    description: Unity Catalog catalog (where lesson 08 ran, e.g. sample_ws)
+  schema:
+    description: Schema for this bundle's tables (and lesson 08's raw files)
+    default: default
+
+# Targets: the environments you deploy to. Same code, different settings.
+targets:
+  dev:
+    # development mode:
+    #   * prefixes every job/pipeline name with "[dev <your name>]"
+    #   * pauses all schedules (no surprise runs)
+    #   * pipelines run in development mode
+    #   * deploys into YOUR user folder
+    mode: development
+    default: true                 # `databricks bundle deploy` without -t uses dev
+    workspace:
+      host: https://<your-workspace-url>          # ← EDIT: e.g. https://dbc-1234.cloud.databricks.com
+    variables:
+      catalog: <your_catalog>                     # ← EDIT: e.g. sample_ws
+
+  prod:
+    # production mode: no name prefixes, schedules run as written, and the
+    # CLI refuses risky setups (e.g. deploying from a dirty git checkout is
+    # flagged). Deploy prod from CI with a service principal, not your laptop.
+    mode: production
+    workspace:
+      host: https://<your-workspace-url>          # ← usually a DIFFERENT workspace
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: <prod_catalog>
+      schema: retail
+    # run_as:
+    #   service_principal_name: <application-id-of-your-service-principal>

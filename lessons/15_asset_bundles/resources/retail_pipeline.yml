@@ -1,0 +1,15 @@
+# The Lesson 09 pipeline, declared instead of created with the SDK.
+# Compare with lesson 09, Cell 3 — the SAME settings, now reviewed in git.
+resources:
+  pipelines:
+    retail_pipeline:                       # resource KEY: how other files refer to it
+      name: retail-pipeline
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      libraries:
+        - notebook:
+            path: ../src/pipeline/retail_pipeline.py     # relative to THIS file
+      configuration:
+        source_path: /Volumes/${var.catalog}/${var.schema}/course/retail

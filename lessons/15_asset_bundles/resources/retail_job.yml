@@ -1,0 +1,64 @@
+# The Lesson 10 job, declared. Compare with lesson 10, Cell 2.
+resources:
+  jobs:
+    retail_daily:
+      name: retail-daily
+      max_concurrent_runs: 1
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+        - name: min_valid_pct
+          default: "90"
+
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"    # daily 06:00
+        timezone_id: UTC
+        pause_status: PAUSED                     # dev mode pauses it anyway
+
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+
+      tasks:
+        - task_key: refresh_pipeline
+          pipeline_task:
+            # A REFERENCE to the pipeline above. The bundle fills in the real
+            # id at deploy time — no copying ids between environments.
+            pipeline_id: ${resources.pipelines.retail_pipeline.id}
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          timeout_seconds: 3600
+
+        - task_key: check_quality
+          depends_on:
+            - task_key: refresh_pipeline
+          notebook_task:
+            notebook_path: ../src/tasks/check_quality.py
+          timeout_seconds: 900
+
+        - task_key: quality_gate
+          depends_on:
+            - task_key: check_quality
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.check_quality.values.status}}"   # {{ }} = Databricks run-time value
+            right: "OK"                                       # ${ }  = bundle deploy-time value
+
+        - task_key: publish_report
+          depends_on:
+            - task_key: quality_gate
+              outcome: "true"
+          notebook_task:
+            notebook_path: ../src/tasks/publish_report.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: alert_bad_data
+          depends_on:
+            - task_key: quality_gate
+              outcome: "false"
+          notebook_task:
+            notebook_path: ../src/tasks/alert_bad_data.py
